@@ -4,11 +4,11 @@ Client-side Fabric mod. Automatically reconnects after an **involuntary**
 disconnect (server kick, timeout, connection loss) - never when you press
 the pause-menu "Disconnect" button yourself.
 
-Current build: **A0.4.3** (alpha), MC **26.3** only (older 26.2 builds
+Current build: **A0.4.4** (alpha), MC **26.4** only (older 26.3 and 26.2 builds
 remain available on the [Releases](../../releases) page for anyone still
 on that version). Grab a built jar from the
 [Releases](../../releases) page, or build from source with
-`./gradlew build` inside `26.3/` (needs JDK 25). See [docs/GUIDE.md](docs/GUIDE.md) for
+`./gradlew build` inside `26.4/` (needs JDK 25). See [docs/GUIDE.md](docs/GUIDE.md) for
 a full walkthrough of every setting.
 
 **GitHub-only, not on Modrinth.** A subsequent, silent change to
@@ -17,8 +17,12 @@ Releases is the only distribution channel going forward.
 
 ## Install
 
-Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
-(required) and, optionally, **Mod Menu**.
+Needs Fabric Loader + **Fabric API**. Optionally install **Cloth Config API**
+(for the in-game settings screen) and **Mod Menu**. Without Cloth Config the
+mod runs normally; change settings with the standalone
+[config editor](tools/config-editor.html) (one HTML file, works in any browser
+on any OS - open it, load `config/smartautoreconnect.json`, edit, save) or edit
+the JSON by hand.
 
 ## How it works
 
@@ -26,17 +30,17 @@ Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
   involuntary one (kick, timeout, connection loss) via a mixin on the
   exact method the pause-menu's Disconnect button calls - nothing else in
   the client calls it, so this is unambiguous.
-- On an involuntary disconnect, waits 30 seconds, then attempts to
+- On an involuntary disconnect, waits (by default) 30 seconds, then attempts to
   reconnect to the same server. If that attempt fails, waits 50 seconds
   and tries again, then 70, then 90, then 110 - 5 attempts total - then
-  gives up and notifies you (toast + chat message + sound). Each gap is
+  gives up and notifies you (toast + sound). Each gap is
   measured from when an attempt actually concludes (success or failure),
   not from when it started - a slow/hanging connection attempt (e.g. a
   fully unreachable server taking a while to time out) doesn't eat into
   the next attempt's wait.
 - Only applies to direct-connect/server-list multiplayer. Realms and LAN
   worlds are out of scope - there's no meaningful "reconnect" for either.
-- Tracks disconnects (not just retry attempts) in a rolling 5-minute
+- Tracks disconnects (not just retry attempts) in a rolling 5-minute (default)
   window. If more than 4 happen in that window - even if each individual
   reconnect itself succeeds, just getting kicked again almost instantly
   every time - it gives up on the whole retry sequence instead of looping
@@ -59,9 +63,16 @@ Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
       If the sequence already gave up (or was cancelled), it fires a
       single one-off attempt instead - no further automatic retries get
       scheduled if that one fails too.
+- **Play sound on give up** (default: on) and **Give-up sound** (sound event
+  ID, default: the bundled twin-bell ring).
+- **Retry attempts** (5), **Time until first retry** (30 s) and **Delay
+  increment** (20 s) - the retry timing described above.
 - **Abort on rapid disconnect loop** (default: on) - see the 5-minute
-  window rule above. Turn off to always retry the normal 5-attempt
-  sequence no matter how often it happens.
+  window rule above, with its **Disconnect threshold** (4) and **Time window**
+  (300 s). Turn off to always retry the normal sequence no matter how often
+  it happens.
+
+All settings are described in [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Cancel keybind
 

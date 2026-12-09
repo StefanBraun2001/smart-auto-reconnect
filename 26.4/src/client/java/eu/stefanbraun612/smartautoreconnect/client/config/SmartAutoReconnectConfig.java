@@ -1,10 +1,6 @@
 package eu.stefanbraun612.smartautoreconnect.client.config;
 
-import me.shedaniel.autoconfig.ConfigData;
-import me.shedaniel.autoconfig.annotation.Config;
-
-@Config(name = "smartautoreconnect")
-public class SmartAutoReconnectConfig implements ConfigData {
+public class SmartAutoReconnectConfig {
 	public boolean enabled = true;
 
 	public enum NotificationMode {

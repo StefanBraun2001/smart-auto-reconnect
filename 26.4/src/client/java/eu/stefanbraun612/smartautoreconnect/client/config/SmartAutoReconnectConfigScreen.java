@@ -1,7 +1,5 @@
 package eu.stefanbraun612.smartautoreconnect.client.config;
 
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.ConfigHolder;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
@@ -13,7 +11,7 @@ import net.minecraft.network.chat.Component;
 /**
  * Hand-built (not annotation-generated) Cloth Config screen, so that fields can be
  * grouped into tabs and dependent fields can be hidden via Requirement - neither is
- * possible with AutoConfig's reflection-based screen generation.
+ * possible with annotation-based screen generation.
  */
 public class SmartAutoReconnectConfigScreen {
 
@@ -32,14 +30,13 @@ public class SmartAutoReconnectConfigScreen {
 	}
 
 	public static Screen build(Screen parent) {
-		ConfigHolder<SmartAutoReconnectConfig> holder = AutoConfig.getConfigHolder(SmartAutoReconnectConfig.class);
-		SmartAutoReconnectConfig config = holder.getConfig();
+		SmartAutoReconnectConfig config = ConfigStore.get();
 		SmartAutoReconnectConfig defaults = new SmartAutoReconnectConfig();
 
 		ConfigBuilder builder = ConfigBuilder.create()
 				.setParentScreen(parent)
 				.setTitle(Component.translatable(PREFIX + "title"))
-				.setSavingRunnable(holder::save);
+				.setSavingRunnable(ConfigStore::save);
 		ConfigEntryBuilder entryBuilder = builder.entryBuilder();
 
 		// --- General tab ---

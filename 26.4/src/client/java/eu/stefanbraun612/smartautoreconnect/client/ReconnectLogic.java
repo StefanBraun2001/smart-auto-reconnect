@@ -1,7 +1,7 @@
 package eu.stefanbraun612.smartautoreconnect.client;
 
+import eu.stefanbraun612.smartautoreconnect.client.config.ConfigStore;
 import eu.stefanbraun612.smartautoreconnect.client.config.SmartAutoReconnectConfig;
-import me.shedaniel.autoconfig.AutoConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.ConnectScreen;
@@ -63,7 +63,7 @@ public class ReconnectLogic {
 	}
 
 	private static SmartAutoReconnectConfig config() {
-		return AutoConfig.getConfigHolder(SmartAutoReconnectConfig.class).getConfig();
+		return ConfigStore.get();
 	}
 
 	// Delay before attempt (attemptIndex + 1), attemptIndex zero-based - reproduces the original

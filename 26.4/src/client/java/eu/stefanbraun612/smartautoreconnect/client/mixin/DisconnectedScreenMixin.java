@@ -1,8 +1,8 @@
 package eu.stefanbraun612.smartautoreconnect.client.mixin;
 
 import eu.stefanbraun612.smartautoreconnect.client.ReconnectLogic;
+import eu.stefanbraun612.smartautoreconnect.client.config.ConfigStore;
 import eu.stefanbraun612.smartautoreconnect.client.config.SmartAutoReconnectConfig;
-import me.shedaniel.autoconfig.AutoConfig;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.layouts.LayoutElement;
@@ -45,7 +45,7 @@ public abstract class DisconnectedScreenMixin extends Screen {
 	@Inject(method = "init", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/gui/layouts/LinearLayout;arrangeElements()V"))
 	private void smartautoreconnect$addStatusWidgets(CallbackInfo ci) {
-		SmartAutoReconnectConfig config = AutoConfig.getConfigHolder(SmartAutoReconnectConfig.class).getConfig();
+		SmartAutoReconnectConfig config = ConfigStore.get();
 		if (config.notificationMode != SmartAutoReconnectConfig.NotificationMode.TOAST_AND_BUTTON) {
 			return;
 		}

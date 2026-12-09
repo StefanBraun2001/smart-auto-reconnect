@@ -1,9 +1,7 @@
 package eu.stefanbraun612.smartautoreconnect.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import eu.stefanbraun612.smartautoreconnect.client.config.SmartAutoReconnectConfig;
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
+import eu.stefanbraun612.smartautoreconnect.client.config.ConfigStore;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -18,7 +16,7 @@ public class SmartAutoReconnectClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		AutoConfig.register(SmartAutoReconnectConfig.class, GsonConfigSerializer::new);
+		ConfigStore.load();
 		SmartAutoReconnectSounds.init();
 
 		KeyMapping.Category category = KeyMapping.Category.register(

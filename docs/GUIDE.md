@@ -1,19 +1,39 @@
 # Smart Auto Reconnect - Detailed Guide
 
-A client-side Fabric mod for MC 26.3 that automatically reconnects you
+A client-side Fabric mod for MC 26.4 that automatically reconnects you
 after an **involuntary** disconnect - a kick, a timeout, a dropped
 connection. It never fires when you disconnect yourself via the pause
-menu. (Older 26.2 builds remain available on the Releases page for anyone
+menu. (Older 26.3 and 26.2 builds remain available on the Releases page for anyone
 still on that version.)
 
 ## Installation
 
-1. Install Fabric Loader for MC 26.3.
+1. Install Fabric Loader for MC 26.4.
 2. Install **Fabric API**.
-3. Install **Cloth Config API** (required - the config screen depends on it).
-4. Optionally install **Mod Menu** for an in-game config entry point;
-   without it, edit `config/smartautoreconnect.json` directly.
+3. Optionally install **Cloth Config API** - it provides the in-game config
+   screen. Without it the mod still runs; use the standalone editor (see
+   "Config editor without Cloth Config" below) or edit
+   `config/smartautoreconnect.json` by hand.
+4. Optionally install **Mod Menu** for an in-game config entry point (it opens
+   the Cloth Config screen, so it only helps together with Cloth Config).
 5. Drop the mod jar from [Releases](../../../releases) into your `mods/` folder.
+
+## Config editor without Cloth Config
+
+[`tools/config-editor.html`](../tools/config-editor.html) is a single
+self-contained HTML file with the same tabs, labels and tooltips as the Cloth
+Config screen (dependent settings are hidden until the setting they depend on
+is on). Download it from the repository, open it in any browser, then
+**Open config...** (or drop the file onto the page) and pick
+`config/smartautoreconnect.json` from your Minecraft folder.
+
+- Chrome/Edge can save straight back to the opened file with **Save**.
+  Firefox/Safari cannot, so use **Download copy** and replace the original
+  file with it.
+- The mod only reads the file at startup, so close the game first or restart
+  it afterwards.
+- Values outside the allowed range are corrected the way the mod does when
+  loading; keys the editor does not know are kept as they are.
 
 ## What counts as "involuntary"
 
@@ -28,7 +48,8 @@ for either.
 
 ## The retry sequence
 
-On an involuntary disconnect:
+On an involuntary disconnect (numbers are the defaults - attempts, first
+delay and increment are configurable, see the Config reference):
 
 1. Waits 30 seconds, then attempts to reconnect to the same server.
 2. If that fails, waits 50 seconds and tries again.
@@ -45,7 +66,8 @@ while to time out) doesn't eat into the next attempt's countdown.
 
 Separately from the 5-attempt sequence above, the mod tracks every
 involuntary disconnect (not just failed attempts) in a rolling 5-minute
-window. If more than 4 happen in that window, it aborts the entire retry
+window. If more than 4 happen in that window (threshold and window are
+configurable), it aborts the entire retry
 sequence outright instead of continuing to retry.
 
 This exists for a specific pattern: reconnecting *succeeds* every time,
@@ -61,11 +83,33 @@ Toggle: **Abort on rapid disconnect loop** (default: on).
 
 ## Config reference
 
+Settings are grouped in three tabs (Cloth Config screen or the standalone
+editor); the JSON key is given in brackets.
+
+**General**
+
 | Setting | Default | What it does |
 |---|---|---|
-| Enabled | On | Master switch for the whole mod. |
-| Notification mode | Toast and button | See below. |
-| Abort on rapid disconnect loop | On | See above. |
+| Enabled (`enabled`) | On | Master switch for the whole mod. |
+| Notification mode (`notificationMode`) | Toast and button | See below. |
+| Play sound on give up (`playSoundOnAutoStop`) | On | Plays a sound whenever the mod gives up (out of attempts, or the loop safeguard triggered). |
+| Give-up sound (`autoStopSound`) | `smartautoreconnect:auto_stop` | Sound event ID to play, e.g. `minecraft:block.bell.use`. The default is the bundled twin-bell ring. An unknown ID plays nothing. Only used when the sound is on. |
+
+**Retry Attempts** - attempt N waits `first retry + (N-1) * increment` seconds.
+
+| Setting | Default | What it does |
+|---|---|---|
+| Retry attempts (`retryAttempts`) | 5 | How many times to retry before giving up (minimum 1). |
+| Time until first retry (`initialRetryDelaySeconds`) | 30 | Delay before the first attempt, in seconds (minimum 1). |
+| Delay increment (`retryDelayIncrementSeconds`) | 20 | Added to the delay of each following attempt, in seconds (minimum 0). The defaults give 30, 50, 70, 90, 110. |
+
+**Reconnect-Loop Safeguard**
+
+| Setting | Default | What it does |
+|---|---|---|
+| Abort on rapid disconnect loop (`rapidDisconnectGuardEnabled`) | On | See above. |
+| Disconnect threshold (`rapidDisconnectLimit`) | 4 | More than this many disconnects inside the time window aborts the sequence (minimum 1). Only used when the safeguard is on. |
+| Time window (`rapidDisconnectWindowSeconds`) | 300 | The rolling window the threshold is counted over, in seconds (minimum 1). Only used when the safeguard is on. |
 
 **Notification mode:**
 - **Toast only** - on-screen toast notifications at every stage

@@ -35,7 +35,8 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// Cloth Config for the settings screen
+	// Cloth Config for the settings screen - optional at runtime (fabric.mod.json suggests); compile/dev only.
+	// No 26.4 build exists yet, the 26.3 one is used for compiling.
 	implementation "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
 
 	// Mod Menu, optional dependency, gives an in-game entry point to the config screen
