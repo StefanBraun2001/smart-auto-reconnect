@@ -4,7 +4,7 @@ Client-side Fabric mod. Automatically reconnects after an **involuntary**
 disconnect (server kick, timeout, connection loss) - never when you press
 the pause-menu "Disconnect" button yourself.
 
-Current build: **A0.4.4** (alpha), MC **26.4** only (older 26.3 and 26.2 builds
+Current build: **0.4.4** (alpha), MC **26.4 / 26.4.1** (older 26.3 and 26.2 builds
 remain available on the [Releases](../../releases) page for anyone still
 on that version). Grab a built jar from the
 [Releases](../../releases) page, or build from source with
